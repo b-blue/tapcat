@@ -1,0 +1,116 @@
+.game {
+  position: relative;
+  width: min(100%, 520px);
+  height: 100dvh;
+  min-height: 280px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #082d2c;
+  touch-action: none;
+  user-select: none;
+}
+
+.game-pond {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.game-fish { cursor: pointer; }
+.game-fish .fish-joint-front { --bend: var(--front-wave, 3deg); }
+.game-fish .fish-joint-middle { --bend: var(--middle-wave, 5deg); }
+.game-fish .fish-joint-tail { --bend: var(--tail-wave, 10deg); }
+.game-fish:focus-visible > circle {
+  stroke: #f3ead0;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+.game-lilies, .game-effect { pointer-events: none; }
+
+.game-score {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #ffffff30;
+  border-radius: 20px;
+  background: #071d1ecc;
+  color: #f6f1db;
+  pointer-events: none;
+}
+
+.game-score span { font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.game-score strong { font-size: 20px; line-height: 1; }
+
+.game-settings-button {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ffffff45;
+  border-radius: 22px;
+  background: #071d1ecc;
+  color: #f6f1db;
+  font: 600 11px system-ui, sans-serif;
+  touch-action: none;
+  cursor: pointer;
+}
+.game-settings-button:focus-visible, .game-dial-control:focus-within { outline: 3px solid #e6b778; outline-offset: 3px; }
+
+.game-toast {
+  position: absolute;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #f3eedfeF;
+  color: #294d38;
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.controls-content { background: #e6e5d7; color: #405a49; }
+.controls-content > p { margin: 0 0 14px; font-size: 13px; }
+.game-dial-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.game-dial {
+  min-width: 0;
+  padding: 12px 8px;
+  border: 1px solid #d1d6c6;
+  border-radius: 12px;
+  background: #f0f0e5;
+  text-align: center;
+}
+.game-dial-label { min-height: 26px; color: #526457; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.game-dial-control { position: relative; width: min(100%, 90px); margin: 0 auto; border-radius: 50%; }
+.game-dial-control svg { display: block; width: 100%; }
+.game-dial-control input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; touch-action: none; }
+.game-dial-value { display: flex; flex-direction: column; gap: 2px; min-height: 48px; padding: 6px 3px; border-radius: 8px; background: #dce7d7; color: #294d38; }
+.game-dial-value span { color: #617b67; font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.game-dial-value strong { font-size: 12px; }
+.game-rocks { margin: 16px 0 4px; padding: 14px 16px 4px; border: 1px solid #d1d6c6; border-radius: 12px; background: #f0f0e5; }
+.game-rocks-heading { display: flex; justify-content: space-between; font-size: 12px; }
+.game-rocks p { margin: 4px 0; color: #718078; font-size: 12px; }
+
+.game-effect { fill: #e5faf3; }
+.effect-ring { fill: none; stroke: #d6f1e8; stroke-width: 2; animation: splash-ring 1.15s ease-out both; }
+.effect-delayed { animation-delay: .12s; }
+.effect-drops { animation: splash-drops .8s ease-out both; }
+.effect-bubbles { fill: none; stroke: #d6f1e8; stroke-width: 2; }
+.effect-sparkles { fill: #f6e2a2; }
+.effect-puff { fill: #e7eee1; fill-opacity: .8; }
+
+@media (max-width: 360px) {
+  .game-dial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-fish .fish-joint, .game-fish .tail-fin, .game-effect * { animation: none; }
+}

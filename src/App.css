@@ -1,0 +1,427 @@
+.showcase {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 64px 32px 48px;
+}
+
+.art-definitions {
+  position: absolute;
+}
+
+.intro {
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #788c7a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.intro h1 {
+  margin: 0 0 10px;
+  color: #233d35;
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+
+.intro > p:last-child, .scene > p, .note {
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.scenes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 760px;
+  gap: 26px;
+}
+
+.scene-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.scene-heading span {
+  color: #a7b3a5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.scene-heading h2 {
+  margin: 0;
+  color: #344b40;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.scene-art {
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 17px;
+  background: #102b28;
+  box-shadow: 0 12px 30px #233d3517, 0 2px 6px #233d3510;
+}
+
+.scene-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene > p {
+  margin: 12px 2px 0;
+}
+
+.note {
+  margin: 40px 0 0;
+  font-size: 12px;
+}
+
+.settings-section, .movement-section {
+  margin-top: 85px;
+}
+
+.movement-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 32px;
+  max-width: 760px;
+  align-items: start;
+}
+
+.movement-stage {
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 14px;
+  background: #102b28;
+}
+
+.movement-stage svg {
+  display: block;
+  width: 100%;
+}
+
+.movement-controls {
+  padding: 8px 0;
+}
+
+.movement-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 22px 0 12px;
+}
+
+.movement-description, .movement-hint, .movement-error {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.movement-description {
+  min-height: 36px;
+  color: #536b5a;
+}
+
+.movement-hint { color: #718078; }
+.movement-error { color: #9a3e30; }
+
+.demo-fish {
+  cursor: pointer;
+  offset-anchor: 0 0;
+  offset-rotate: auto 90deg;
+  animation: demo-swim 12s linear infinite;
+}
+
+.demo-fish:focus-visible > circle {
+  stroke: #f3ead0;
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.demo-fish-dart {
+  animation: demo-dart 10s linear infinite;
+}
+
+.demo-fish-cross {
+  animation-duration: 14s;
+}
+
+.demo-fish-zigzag {
+  animation-duration: 12s;
+}
+
+.demo-fish .fish-joint-front { --bend: var(--front-wave, 3deg); }
+.demo-fish .fish-joint-middle { --bend: var(--middle-wave, 5deg); }
+
+.escape-fish {
+  animation: escape-fish .9s ease-in forwards;
+}
+
+.splash {
+  pointer-events: none;
+}
+
+.splash-ring {
+  fill: none;
+  stroke: #d6f1e8;
+  stroke-width: 2;
+  transform-origin: 0 0;
+  animation: splash-ring 1.15s ease-out both;
+}
+
+.splash-ring-outer { animation-delay: .12s; }
+
+.splash-drops {
+  fill: #e5faf3;
+  transform-origin: 0 0;
+  animation: splash-drops .8s ease-out both;
+}
+
+.settings-intro {
+  margin-bottom: 24px;
+}
+
+.settings-intro h2 {
+  margin: 0 0 8px;
+  color: #233d35;
+  font: 400 clamp(30px, 3vw, 40px)/1.2 Georgia, serif;
+  letter-spacing: -.035em;
+}
+
+.settings-intro > p:last-child {
+  color: #718078;
+  font-size: 14px;
+}
+
+.settings-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #cbd0bf;
+}
+
+.dial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.dial-setting {
+  min-width: 0;
+  padding: 14px 12px 12px;
+  border: 1px solid #d1d6c6;
+  border-radius: 12px;
+  background: #f0f0e5;
+  text-align: center;
+}
+
+.dial-label {
+  color: #526457;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.dial-label span {
+  margin-right: 7px;
+  color: #a0ad9d;
+  font-size: 10px;
+}
+
+.dial-visual {
+  width: min(100%, 100px);
+  margin: 8px auto 0;
+}
+
+.dial-visual svg {
+  display: block;
+  width: 100%;
+}
+
+.dial-range {
+  display: flex;
+  justify-content: space-between;
+  max-width: 120px;
+  margin: -4px auto 0;
+  color: #87958a;
+  font-size: 10px;
+}
+
+.dial-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  margin-top: 10px;
+  padding: 7px 4px;
+  border-radius: 8px;
+  background: #dce7d7;
+  color: #294d38;
+}
+
+.dial-value span {
+  color: #617b67;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.dial-value strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.rock-control {
+  margin-top: 20px;
+  padding: 18px 18px 10px;
+  border: 1px solid #d1d6c6;
+  border-radius: 12px;
+  background: #f0f0e5;
+}
+
+.rock-control-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rock-control-heading p {
+  margin: 6px 0 0;
+  color: #718078;
+  font-size: 12px;
+}
+
+.rock-control-heading strong {
+  color: #294d38;
+  font-size: 14px;
+}
+
+.rock-control-range {
+  display: flex;
+  justify-content: space-between;
+  color: #718078;
+  font-size: 10px;
+}
+
+.fish-travel {
+  animation: travel-right 9s linear infinite;
+}
+
+.fish-travel-left { animation-name: travel-left; }
+.fish-travel-forward { animation-name: travel-forward; animation-duration: 11s; }
+
+.fish-joint {
+  --bend: 10deg;
+  transform-origin: 0 0;
+  animation: body-wave 1.05s ease-in-out infinite alternate;
+}
+
+.fish-joint-front { --steering: var(--front-steer, 0deg); }
+.fish-joint-middle {
+  --bend: 18deg;
+  --steering: var(--middle-steer, 0deg);
+  animation-delay: -.23s;
+}
+.fish-joint-tail {
+  --bend: var(--tail-wave, 24deg);
+  --steering: var(--tail-steer, 0deg);
+  animation-delay: -.46s;
+}
+
+.tail-fin {
+  transform-origin: 0 0;
+  animation: tail-flex 1.05s ease-in-out -.6s infinite alternate;
+}
+
+@keyframes travel-right {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(210px, 0); opacity: 0; }
+}
+
+@keyframes travel-left {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(-210px, 0); opacity: 0; }
+}
+
+@keyframes travel-forward {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(0, -315px); opacity: 0; }
+}
+
+@keyframes body-wave {
+  from { transform: rotate(calc(var(--steering, 0deg) - var(--bend))); }
+  to { transform: rotate(calc(var(--steering, 0deg) + var(--bend))); }
+}
+
+@keyframes demo-swim {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes demo-dart {
+  0%, 15% { offset-distance: 0%; }
+  31%, 45% { offset-distance: 24%; }
+  68%, 80% { offset-distance: 58%; }
+  100% { offset-distance: 100%; }
+}
+
+@keyframes escape-fish {
+  from { transform: translate(0, 0); }
+  to { transform: translate(var(--escape-x), var(--escape-y)); }
+}
+
+@keyframes splash-ring {
+  from { transform: scale(.35); opacity: .9; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+@keyframes splash-drops {
+  from { transform: scale(.35); opacity: 1; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+
+@keyframes tail-flex {
+  from { transform: rotate(calc(-1 * var(--tail-fin-wave, 4deg))) scaleX(.8); }
+  to { transform: rotate(var(--tail-fin-wave, 4deg)) scaleX(1.3); }
+}
+
+@media (max-width: 700px) {
+  .showcase { padding: 40px 20px; }
+  .intro { margin-bottom: 32px; }
+  .scenes { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 38px; }
+  .settings-section, .movement-section { margin-top: 64px; }
+  .movement-panel { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .movement-stage { width: min(100%, 340px); margin: 0 auto; }
+  .dial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fish-travel, .fish-joint, .tail-fin { animation: none; }
+  .demo-fish { animation: none; offset-path: none !important; transform: translate(170px, 215px) rotate(90deg); }
+  .escape-fish { animation: none; visibility: hidden; }
+  .splash-ring, .splash-drops { animation: none; }
+}
